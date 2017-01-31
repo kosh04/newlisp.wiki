@@ -1,4 +1,4 @@
-## How to commit
+## How to commit (for repository owner)
 
 - Model
   - [A successful Git branching model](http://nvie.com/posts/a-successful-git-branching-model/)
@@ -13,21 +13,21 @@
 
 ```bash
 $ cd $TMP
-$ git clone https://github.com/kosh04/newlisp [GIT_NEWLISP_DIR]
+$ git clone [--branch master] https://github.com/kosh04/newlisp [GIT_NEWLISP_DIR]
 
-$ curl -Os http://www.newlisp.org/downloads/[development/[inprogress/]]newlisp-x.x.x.tgz
+$ curl -O http://www.newlisp.org/downloads/[development/[inprogress/]]newlisp-x.x.x.tgz
 $ tar xf newlisp-x.x.x.tgz
 $ cp -pr GIT_NEWLISP_DIR/{.git,.gitignore} newlisp-x.x.x/    # 元リポジトリのコピー環境を作る
 $ cd newlisp-x.x.x
 
-$ git checkout -b release/v.x.x.x master # リリース作業用ブランチを作成する
+$ git checkout -b release/v.x.x.x [master] # リリース作業用ブランチを作成する (based on master branch)
 $ git add -p -u .                    # 変更や削除されたファイルはすべて追跡する
 $ git add NEWFILES                   # 新規に追加されたファイルは手動で追加する
-$ git commit -m COMMIT_MESSAGE       # コミット。コメントは `doc/CHANGES` を引用する
+$ git commit -m COMMIT_MESSAGE       # コミット。コメントは doc/CHANGES を引用する
+$ git tag -a x.x.x -m MESSAGE        # バージョン番号でタグ付けする (e.g. MESSAGE="Stable release 2015-01-01")
 
 $ git checkout master
 $ git merge --no-ff release/v.x.x.x
-$ git tag -a x.x.x -m MESSAGE        # バージョン番号でタグ付けする (e.g. MESSAGE="Stable release 2015-01-01")
 
 $ git checkout develop
 $ git merge --no-ff release/v.x.x.x
