@@ -45,5 +45,9 @@ $ git push origin TAGNAME            # タグをプッシュする (--tags オ�
 
 ## TODO
 
-- 作者名について (about author #11)
+- [ ] 作者名について (about author #11)
   - Author の明記と変更はすべてのコミットに適応するべき？
+- [ ] Try bare repository
+  - https://git-scm.com/book/ja/v1/Git-%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E7%94%A8%E3%81%AE-Git-%E3%81%AE%E5%8F%96%E5%BE%97
+  - `tar xf newlisp-x.x.x.tgz`
+  - `git clone --bare https://github.com/kosh04/newlisp newlisp-x.x.x/.git`
